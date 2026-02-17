@@ -1,0 +1,14 @@
+#ifndef __LOGIC_H__
+#define __LOGIC_H__
+
+bool check_collision(int cx, int cy);
+
+bool try_dropping();
+void try_moving(bool right);
+void try_rotating();
+
+void rotate_clockwise();
+void place_current_piece();
+void spawn_new_piece();
+
+#endif // __LOGIC_H__

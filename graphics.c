@@ -1,7 +1,11 @@
 #include "definitions.h"
+#include "graphics.h"
 
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_video.h>
+
+
+extern struct data_s data;
 
 SDL_Window* window;
 SDL_Renderer* renderer;
@@ -17,7 +21,7 @@ void uninitialize_graphics() {
   SDL_Quit();
 }
 
-void update_graphics() {
+void render_frame() {
   SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
   SDL_RenderClear(renderer);
 
@@ -55,14 +59,11 @@ void begin_frame() {
 }
 
 void finish_frame() {
-  update_graphics();
+  render_frame();
   SDL_Delay(frame_begin + 30 - SDL_GetTicks());
 }
 
-
-#define KEY_PRESSED_IN_FRAMES(key, keycode) key = key_states[keycode] ? key + 1 : 0;
-
-void poll_pressed_keys() {
+void get_pressed_keys() {
   int len;
   const bool *key_states = SDL_GetKeyboardState(&len);
 
