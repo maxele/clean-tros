@@ -12,7 +12,8 @@ The code is split in three modules:
 
 ## Main
 
-Almost all functions in Logic and Graphics are called from Main.
+All functions in Logic and Graphics except `check_collision` and
+`rotate_clockwise` are called exclusively from Main.
 
 ## Logic
 
