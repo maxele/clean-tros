@@ -7,6 +7,7 @@
 
 SDL_Window* window;
 SDL_Renderer* renderer;
+Uint64 frame_begin;
 
 void initialize_graphics() {
 	SDL_Init(SDL_INIT_VIDEO);
@@ -20,7 +21,7 @@ void uninitialize_graphics() {
 	SDL_Quit();
 }
 
-void render_frame() {
+void finish_frame() {
 	SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
 	SDL_RenderClear(renderer);
 
@@ -80,20 +81,11 @@ void render_frame() {
 	}
 
 	SDL_RenderPresent(renderer);
-}
-
-Uint64 frame_begin;
-void begin_frame() {
-	get_pressed_keys();
-	frame_begin = SDL_GetTicks();
-}
-
-void finish_frame() {
-	render_frame();
 	SDL_Delay(frame_begin + 30 - SDL_GetTicks());
 }
 
-void get_pressed_keys() {
+void begin_frame() {
+	frame_begin = SDL_GetTicks();
 	int len;
 	const bool *key_states = SDL_GetKeyboardState(&len);
 

@@ -8,11 +8,7 @@
 void initialize_graphics();
 void uninitialize_graphics();
 
-void render_frame();
-
 void begin_frame();
 void finish_frame();
-
-void get_pressed_keys();
 
 #endif // __GRPAPHICS_H__
