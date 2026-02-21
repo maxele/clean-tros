@@ -40,7 +40,7 @@ void finish_frame() {
 		for (int x = 0; x < 4; x++) {
 			if (!data.current_piece[y][x]) continue;
 			rect.x = (data.cx + x) * FIELD_CELLSIZE + field_offset_x;
-			rect.y = (FIELD_HEIGHT - data.cy + y) * FIELD_CELLSIZE + field_offset_y;
+			rect.y = (FIELD_HEIGHT - data.cy - y - 1) * FIELD_CELLSIZE + field_offset_y;
 			SDL_RenderFillRect(renderer, &rect);
 		}
 	}
@@ -48,7 +48,7 @@ void finish_frame() {
 		for (int x = 0; x < 4; x++) {
 			if (!pieces_source[(int)data.next_piece_id][y][x]) continue;
 			rect.x = (x + FIELD_WIDTH + 3) * FIELD_CELLSIZE + field_offset_x;
-			rect.y = (y + 3) * FIELD_CELLSIZE + field_offset_y;
+			rect.y = (-y + 4) * FIELD_CELLSIZE + field_offset_y;
 			SDL_RenderFillRect(renderer, &rect);
 		}
 	}

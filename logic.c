@@ -28,8 +28,8 @@ bool check_collision(int cx, int cy) {
 	for (int y = 0; y < 4; y++) {
 		for (int x = 0; x < 4; x++) {
 			if (data.current_piece[y][x] &&
-					(cx + x >= FIELD_WIDTH || cx + x < 0 || cy - y <= 0 ||
-					 data.field[cy - y - 1][cx + x]))
+					(cx + x >= FIELD_WIDTH || cx + x < 0 || cy + y < 0 ||
+					 data.field[cy + y][cx + x]))
 				return true;
 		}
 	}
@@ -46,14 +46,14 @@ void place_current_piece() {
 	for (int y = 0; y < 4; y++) {
 		for (int x = 0; x < 4; x++) {
 			if (data.current_piece[y][x])
-				data.field[data.cy - y - 1][data.cx + x] = data.current_piece[y][x];
+				data.field[data.cy + y][data.cx + x] = data.current_piece[y][x];
 		}
 	}
 }
 
 bool spawn_new_piece() {
 	data.cx = 3;
-	data.cy = FIELD_HEIGHT;
+	data.cy = FIELD_HEIGHT - 4;
 
 	memset(data.current_piece, 0, 4*4*sizeof(char));
 
@@ -80,7 +80,7 @@ bool try_dropping() {
 }
 
 void break_lines() {
-	for (int y = data.cy - 4; y < data.cy; y++) {
+	for (int y = data.cy; y < data.cy + 4; y++) {
 		if (y < 0) goto next_iter;
 		for (int x = 0; x < FIELD_WIDTH; x++) {
 			if (!data.field[y][x]) goto next_iter;
@@ -97,7 +97,7 @@ next_iter:
 	}
 }
 
-void rotate_clockwise() {
+void rotate_counterclockwise() {
 	char tmp;
 	for (int i = 0; i < 3; i++) {
 		tmp = data.current_piece[0][i];
@@ -116,10 +116,10 @@ void rotate_clockwise() {
 }
 
 void try_rotating() {
-	rotate_clockwise();
+	rotate_counterclockwise();
+	rotate_counterclockwise();
+	rotate_counterclockwise();
 	if (check_collision(data.cx, data.cy)) {
-		rotate_clockwise();
-		rotate_clockwise();
-		rotate_clockwise();
+		rotate_counterclockwise();
 	}
 }
