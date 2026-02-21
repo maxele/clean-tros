@@ -7,6 +7,7 @@ bool try_dropping();
 void try_moving(bool right);
 void try_rotating();
 
+void break_lines();
 void rotate_clockwise();
 void place_current_piece();
 bool spawn_new_piece();

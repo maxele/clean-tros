@@ -79,6 +79,24 @@ bool try_dropping() {
 	}
 }
 
+void break_lines() {
+	for (int y = data.cy - 4; y < data.cy; y++) {
+		if (y < 0) goto next_iter;
+		for (int x = 0; x < FIELD_WIDTH; x++) {
+			if (!data.field[y][x]) goto next_iter;
+		}
+		for (int i = y; i < FIELD_HEIGHT-1; i++) {
+			for (int x = 0; x < FIELD_WIDTH; x++) {
+				data.field[i][x] = data.field[i+1][x];
+			}
+		}
+		y -= 1;
+		data.cy -= 1;
+		data.lines++;
+next_iter:
+	}
+}
+
 void rotate_clockwise() {
 	char tmp;
 	for (int i = 0; i < 3; i++) {

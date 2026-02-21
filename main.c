@@ -34,33 +34,8 @@ int main() {
 		if (data.keys.down || frames % 60 == 0) {
 			if (!try_dropping()) {
 				place_current_piece();
-				for (int y = data.cy - 4; y < data.cy; y++) {
-					if (y < 0) goto next_iter;
-					for (int x = 0; x < FIELD_WIDTH; x++) {
-						if (!data.field[y][x]) goto next_iter;
-					}
-					for (int i = y; i < FIELD_HEIGHT-1; i++) {
-						for (int x = 0; x < FIELD_WIDTH; x++) {
-							data.field[i][x] = data.field[i+1][x];
-						}
-					}
-					y -= 1;
-					data.cy -= 1;
-					data.lines++;
-					// finish_frame();
-					// begin_frame();
-					// finish_frame();
-					// begin_frame();
-					// finish_frame();
-					// begin_frame();
-next_iter:
-				}
+				break_lines();
 				if (!spawn_new_piece()) {
-					printf("GameOver!\n");
-					while (!data.keys.quit) {
-						finish_frame();
-						begin_frame();
-					}
 					break;
 				}
 			}
@@ -68,6 +43,12 @@ next_iter:
 
 		finish_frame();
 		frames++;
+	}
+
+	printf("GameOver!\n");
+	while (!data.keys.quit) {
+		finish_frame();
+		begin_frame();
 	}
 
 	uninitialize_graphics();
