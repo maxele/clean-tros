@@ -9,6 +9,6 @@ void try_rotating();
 
 void rotate_clockwise();
 void place_current_piece();
-void spawn_new_piece();
+bool spawn_new_piece();
 
 #endif // __LOGIC_H__

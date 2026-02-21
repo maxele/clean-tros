@@ -5,14 +5,17 @@
 #define FIELD_WIDTH 10
 #define FIELD_CELLSIZE 20
 
-#define WINDOW_HEIGHT FIELD_CELLSIZE * FIELD_HEIGHT
-#define WINDOW_WIDTH  FIELD_CELLSIZE * FIELD_WIDTH
+#define GRAPHICS_WINHEIGHT 480
+#define GRAPHICS_WINWIDTH  640
 
 #define KEY_QUIT	SDL_SCANCODE_ESCAPE
 #define KEY_LEFT	SDL_SCANCODE_LEFT
 #define KEY_RIGHT	SDL_SCANCODE_RIGHT
 #define KEY_UP		SDL_SCANCODE_UP
 #define KEY_DOWN	SDL_SCANCODE_DOWN
+
+extern struct data_s data;
+extern bool pieces_source[7][2][4];
 
 struct keys_s {
 	long unsigned int quit;
@@ -27,6 +30,8 @@ struct data_s {
   char current_piece[4][4];
   int cx, cy;
   struct keys_s keys;
+  char next_piece_id;
+  long unsigned int lines;
 };
 
 #endif // __DEFINITIONS_H__

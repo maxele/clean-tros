@@ -6,8 +6,6 @@
 #include <stdio.h>
 
 
-extern struct data_s data;
-
 bool pieces_source[7][2][4] = {
 	{{0, 0, 0, 0},
 		{1, 1, 1, 1}},
@@ -24,6 +22,7 @@ bool pieces_source[7][2][4] = {
 	{{1, 1, 0, 0},
 		{0, 1, 1, 0}},
 };
+
 
 bool check_collision(int cx, int cy) {
 	for (int y = 0; y < 4; y++) {
@@ -52,19 +51,22 @@ void place_current_piece() {
 	}
 }
 
-void spawn_new_piece() {
+bool spawn_new_piece() {
 	data.cx = 3;
 	data.cy = FIELD_HEIGHT;
 
 	memset(data.current_piece, 0, 4*4*sizeof(char));
 
-	int new_piece_id = random()%7;
+	int new_piece_id = data.next_piece_id;
+	data.next_piece_id = random()%7;
 
 	for (int i = 0; i < 2; i++) {
 		for (int j = 0; j < 4; j++) {
 			data.current_piece[i+1][j] = pieces_source[new_piece_id][i][j];
 		}
 	}
+
+	return !check_collision(data.cx, data.cy);
 }
 
 bool try_dropping() {
