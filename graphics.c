@@ -89,11 +89,12 @@ void begin_frame() {
 	int len;
 	const bool *key_states = SDL_GetKeyboardState(&len);
 
-	KEY_PRESSED_IN_FRAMES(data.keys.up, KEY_UP);
-	KEY_PRESSED_IN_FRAMES(data.keys.down, KEY_DOWN);
+	KEY_PRESSED_IN_FRAMES(data.keys.quit, KEY_QUIT);
 	KEY_PRESSED_IN_FRAMES(data.keys.left, KEY_LEFT);
 	KEY_PRESSED_IN_FRAMES(data.keys.right, KEY_RIGHT);
-	KEY_PRESSED_IN_FRAMES(data.keys.quit, KEY_QUIT);
+	KEY_PRESSED_IN_FRAMES(data.keys.down, KEY_DOWN);
+	KEY_PRESSED_IN_FRAMES(data.keys.clockwise, KEY_CLOCKWISE);
+	KEY_PRESSED_IN_FRAMES(data.keys.counterclockwise, KEY_COUNTERCLOCKWISE);
 
 	SDL_Event event;
 	while (SDL_PollEvent(&event)) {

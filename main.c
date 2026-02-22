@@ -28,8 +28,11 @@ int main() {
 		if (data.keys.left == 1 || (data.keys.left > 0 && data.keys.left % 5 == 0))
 			try_moving(0);
 
-		if (data.keys.up == 1)
-			try_rotating();
+		if (data.keys.clockwise == 1)
+			try_clockwise();
+
+		if (data.keys.counterclockwise == 1)
+			try_counterclockwise();
 
 		if (data.keys.down || frames % 60 == 0) {
 			if (!try_dropping()) {

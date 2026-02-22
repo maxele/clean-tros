@@ -5,10 +5,11 @@ bool check_collision(int cx, int cy);
 
 bool try_dropping();
 void try_moving(bool right);
-void try_rotating();
+void try_clockwise();
+void try_counterclockwise();
 
 void break_lines();
-void rotate_clockwise();
+void rotate_active();
 void place_current_piece();
 bool spawn_new_piece();
 

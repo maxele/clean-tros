@@ -97,7 +97,7 @@ next_iter:
 	}
 }
 
-void rotate_counterclockwise() {
+void rotate_active() {
 	char tmp;
 	for (int i = 0; i < 3; i++) {
 		tmp = data.current_piece[0][i];
@@ -115,11 +115,20 @@ void rotate_counterclockwise() {
 
 }
 
-void try_rotating() {
-	rotate_counterclockwise();
-	rotate_counterclockwise();
-	rotate_counterclockwise();
+void try_clockwise() {
+	rotate_active();
+	rotate_active();
+	rotate_active();
 	if (check_collision(data.cx, data.cy)) {
-		rotate_counterclockwise();
+		rotate_active();
+	}
+}
+
+void try_counterclockwise() {
+	rotate_active();
+	if (check_collision(data.cx, data.cy)) {
+		rotate_active();
+		rotate_active();
+		rotate_active();
 	}
 }

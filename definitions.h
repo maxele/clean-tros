@@ -11,8 +11,9 @@
 #define KEY_QUIT	SDL_SCANCODE_ESCAPE
 #define KEY_LEFT	SDL_SCANCODE_LEFT
 #define KEY_RIGHT	SDL_SCANCODE_RIGHT
-#define KEY_UP		SDL_SCANCODE_UP
 #define KEY_DOWN	SDL_SCANCODE_DOWN
+#define KEY_CLOCKWISE	SDL_SCANCODE_UP
+#define KEY_COUNTERCLOCKWISE	SDL_SCANCODE_C
 
 extern struct data_s data;
 extern bool pieces_source[7][2][4];
@@ -21,8 +22,9 @@ struct keys_s {
 	long unsigned int quit;
 	long unsigned int left;
 	long unsigned int right;
-	long unsigned int up;
 	long unsigned int down;
+	long unsigned int clockwise;
+	long unsigned int counterclockwise;
 };
 
 struct data_s {
