@@ -46,8 +46,8 @@ int main() {
 
 		int yoff = 2;
 		int xoff = 10;
-		for (int y = 0; y < GRAPHICS_HEIGHT; y++) {
-			for (int x = 0; x < GRAPHICS_WIDTH; x++) {
+		for (int y = 0; y < VIRTUAL_HEIGHT; y++) {
+			for (int x = 0; x < VIRTUAL_WIDTH; x++) {
 				char r = 0;
 				char g = 0;
 				char b = 0;

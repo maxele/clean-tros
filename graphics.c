@@ -51,8 +51,8 @@ void begin_frame() {
 }
 
 void send_pixel(char r, char g, char b) {
-	if (graphics_y == GRAPHICS_HEIGHT) {
-		printf("Too many pixels have been sent!\n");
+	if (graphics_y == VIRTUAL_HEIGHT) {
+		printf("Too many pixels have been sent! (%dx%d)\n", VIRTUAL_WIDTH, VIRTUAL_HEIGHT);
 		return;
 	}
 
@@ -67,7 +67,7 @@ void send_pixel(char r, char g, char b) {
 	SDL_RenderFillRect(renderer, &rect);
 
 	graphics_x++;
-	if (graphics_x == GRAPHICS_WIDTH) {
+	if (graphics_x == VIRTUAL_WIDTH) {
 		graphics_x = 0;
 		graphics_y++;
 	}
@@ -78,5 +78,7 @@ void finish_frame() {
 	Uint64 frame_end = SDL_GetTicks();
 	if (frame_end < frame_begin + 30)
 		SDL_Delay(frame_begin + 30 - frame_end);
+	else
+		printf("Frametime surpassed by %ld\n", frame_end - (frame_begin + 30));
 }
 
