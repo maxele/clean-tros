@@ -2,6 +2,8 @@
 
 This projects implements a minimal version of Tetris.
 
+(Checkout the tinytapeout branch to see a more hardware-near implementation)
+
 ## Modules
 
 The code is split in three modules:
