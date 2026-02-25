@@ -5,6 +5,10 @@
 #include <string.h>
 #include <stdio.h>
 
+int x; // 4bit
+int y; // 5bit
+int i; // 3bit
+char tmp; // bit
 
 bool pieces_source[7][2][4] = {
 	{{0, 0, 0, 0},
@@ -25,8 +29,8 @@ bool pieces_source[7][2][4] = {
 
 
 bool check_collision(int cx, int cy) {
-	for (int y = 0; y < 4; y++) {
-		for (int x = 0; x < 4; x++) {
+	for (y = 0; y < 4; y++) {
+		for (x = 0; x < 4; x++) {
 			if (data.current_piece[y][x] &&
 					(cx + x >= FIELD_WIDTH || cx + x < 0 || cy + y < 0 ||
 					 data.field[cy + y][cx + x]))
@@ -37,14 +41,13 @@ bool check_collision(int cx, int cy) {
 }
 
 void try_moving(bool right) {
-	int tx = data.cx + right*2 - 1;
-	if (!check_collision(tx, data.cy))
-		data.cx = tx;
+	if (!check_collision(data.cx + (right ? 1 : -1), data.cy))
+		data.cx = data.cx + (right ? 1 : -1);
 }
 
 void place_current_piece() {
-	for (int y = 0; y < 4; y++) {
-		for (int x = 0; x < 4; x++) {
+	for (y = 0; y < 4; y++) {
+		for (x = 0; x < 4; x++) {
 			if (data.current_piece[y][x])
 				data.field[data.cy + y][data.cx + x] = data.current_piece[y][x];
 		}
@@ -57,12 +60,12 @@ bool spawn_new_piece() {
 
 	memset(data.current_piece, 0, 4*4*sizeof(char));
 
-	int new_piece_id = data.next_piece_id;
+	i = data.next_piece_id;
 	data.next_piece_id = random()%7;
 
-	for (int i = 0; i < 2; i++) {
-		for (int j = 0; j < 4; j++) {
-			data.current_piece[i+1][j] = pieces_source[new_piece_id][i][j];
+	for (y = 0; y < 2; y++) {
+		for (x = 0; x < 4; x++) {
+			data.current_piece[y+1][x] = pieces_source[i][y][x];
 		}
 	}
 
@@ -70,9 +73,8 @@ bool spawn_new_piece() {
 }
 
 bool try_dropping() {
-	int ty = data.cy - 1;
-	if (!check_collision(data.cx, ty)) {
-		data.cy = ty;
+	if (!check_collision(data.cx, data.cy-1)) {
+		data.cy -= 1;
 		return true;
 	} else {
 		return false;
@@ -80,17 +82,17 @@ bool try_dropping() {
 }
 
 void break_lines() {
-	for (int y = data.cy; y < data.cy + 4; y++) {
-		if (y < 0) goto next_iter;
-		for (int x = 0; x < FIELD_WIDTH; x++) {
+	for (i = 0; i < 4; i++) {
+		y = i + data.cy;
+		for (x = 0; x < FIELD_WIDTH; x++) {
 			if (!data.field[y][x]) goto next_iter;
 		}
-		for (int i = y; i < FIELD_HEIGHT-1; i++) {
+		for (; y < FIELD_HEIGHT-1; y++) {
 			for (int x = 0; x < FIELD_WIDTH; x++) {
-				data.field[i][x] = data.field[i+1][x];
+				data.field[y][x] = data.field[y+1][x];
 			}
 		}
-		y -= 1;
+		i -= 1;
 		data.cy -= 1;
 		data.lines++;
 next_iter:
@@ -98,8 +100,9 @@ next_iter:
 }
 
 void rotate_active() {
-	char tmp;
-	for (int i = 0; i < 3; i++) {
+	char tmp; // 1bit
+	int i; // 2bit
+	for (i = 0; i < 3; i++) {
 		tmp = data.current_piece[0][i];
 		data.current_piece[0][i] = data.current_piece[3-i][0];
 		data.current_piece[3-i][0] = data.current_piece[3][3-i];
