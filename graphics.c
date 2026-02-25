@@ -4,14 +4,18 @@
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_video.h>
 
+#include <stdio.h>
 
 SDL_Window* window;
 SDL_Renderer* renderer;
 Uint64 frame_begin;
 
+int graphics_y;
+int graphics_x;
+
 void initialize_graphics() {
 	SDL_Init(SDL_INIT_VIDEO);
-	window = SDL_CreateWindow("TRUS", GRAPHICS_WINWIDTH * GRAPHICS_PIXELSIZE, GRAPHICS_WINHEIGHT * GRAPHICS_PIXELSIZE, 0);
+	window = SDL_CreateWindow("TRUS", GRAPHICS_WIDTH * GRAPHICS_PIXELSIZE, GRAPHICS_HEIGHT * GRAPHICS_PIXELSIZE, 0);
 	renderer = SDL_CreateRenderer(window, 0);
 }
 
@@ -19,69 +23,6 @@ void uninitialize_graphics() {
 	SDL_DestroyRenderer(renderer);
 	SDL_DestroyWindow(window);
 	SDL_Quit();
-}
-
-void finish_frame() {
-	SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
-	SDL_RenderClear(renderer);
-
-	int field_offset_x = 8 * FIELD_CELLSIZE;
-	int field_offset_y = 2 * FIELD_CELLSIZE;
-
-	SDL_FRect rect = {field_offset_x, field_offset_y, FIELD_CELLSIZE * FIELD_WIDTH, FIELD_CELLSIZE * FIELD_HEIGHT};
-	SDL_SetRenderDrawColor(renderer, 64, 64, 64, 255);
-	SDL_RenderFillRect(renderer, &rect);
-
-	rect.w = FIELD_CELLSIZE;
-	rect.h = FIELD_CELLSIZE;
-	
-	SDL_SetRenderDrawColor(renderer, 128, 128, 64, 255);
-	for (int y = 0; y < 4; y++) {
-		for (int x = 0; x < 4; x++) {
-			if (!data.current_piece[y][x]) continue;
-			rect.x = (data.cx + x) * FIELD_CELLSIZE + field_offset_x;
-			rect.y = (FIELD_HEIGHT - data.cy - y - 1) * FIELD_CELLSIZE + field_offset_y;
-			SDL_RenderFillRect(renderer, &rect);
-		}
-	}
-	for (int y = 0; y < 2; y++) {
-		for (int x = 0; x < 4; x++) {
-			if (!pieces_source[(int)data.next_piece_id][y][x]) continue;
-			rect.x = (x + FIELD_WIDTH + 3) * FIELD_CELLSIZE + field_offset_x;
-			rect.y = (-y + 4) * FIELD_CELLSIZE + field_offset_y;
-			SDL_RenderFillRect(renderer, &rect);
-		}
-	}
-
-	int a = data.lines;
-	int b = 682;
-	for (int y = 0; y < 10; y++) {
-		if ((a >> y & 1) == 0) continue;
-		rect.x = (FIELD_WIDTH + 3) * FIELD_CELLSIZE + field_offset_x;
-		rect.y = (9-y + 8) * FIELD_CELLSIZE + field_offset_y;
-		SDL_RenderFillRect(renderer, &rect);
-	}
-
-	for (int y = 0; y < 10; y++) {
-		if ((b >> y & 1) == 0) continue;
-		rect.x = (FIELD_WIDTH + 6) * FIELD_CELLSIZE + field_offset_x;
-		rect.y = (9-y + 8) * FIELD_CELLSIZE + field_offset_y;
-		SDL_RenderFillRect(renderer, &rect);
-	}
-
-	SDL_SetRenderDrawColor(renderer, 64, 128, 128, 255);
-	for (int y = 0; y < FIELD_HEIGHT; y++) {
-		for (int x = 0; x < FIELD_WIDTH; x++) {
-			if (!data.field[y][x]) continue;
-			rect.x = (x) * FIELD_CELLSIZE + field_offset_x;
-			rect.y = (FIELD_HEIGHT - 1 - y) * FIELD_CELLSIZE + field_offset_y;
-			// printf("%d %d\n", x, y);
-			SDL_RenderFillRect(renderer, &rect);
-		}
-	}
-
-	SDL_RenderPresent(renderer);
-	SDL_Delay(frame_begin + 30 - SDL_GetTicks());
 }
 
 void begin_frame() {
@@ -101,5 +42,41 @@ void begin_frame() {
 		if (event.type == SDL_EVENT_QUIT)
 			data.keys.quit = true;
 	}
+
+	graphics_y = 0;
+	graphics_x = 0;
+
+	SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+	SDL_RenderClear(renderer);
+}
+
+void send_pixel(char r, char g, char b) {
+	if (graphics_y == GRAPHICS_HEIGHT) {
+		printf("Too many pixels have been sent!\n");
+		return;
+	}
+
+	SDL_FRect rect = {
+		graphics_x * FIELD_CELLSIZE,
+		graphics_y * FIELD_CELLSIZE,
+		FIELD_CELLSIZE,
+		FIELD_CELLSIZE
+	};
+
+	SDL_SetRenderDrawColor(renderer, r*85, g*85, b*85, 255);
+	SDL_RenderFillRect(renderer, &rect);
+
+	graphics_x++;
+	if (graphics_x == GRAPHICS_WIDTH) {
+		graphics_x = 0;
+		graphics_y++;
+	}
+}
+
+void finish_frame() {
+	SDL_RenderPresent(renderer);
+	Uint64 frame_end = SDL_GetTicks();
+	if (frame_end < frame_begin + 30)
+		SDL_Delay(frame_begin + 30 - frame_end);
 }
 

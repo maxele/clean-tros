@@ -44,6 +44,44 @@ int main() {
 			}
 		}
 
+		int yoff = 2;
+		int xoff = 10;
+		for (int y = 0; y < GRAPHICS_HEIGHT; y++) {
+			for (int x = 0; x < GRAPHICS_WIDTH; x++) {
+				char r = 0;
+				char g = 0;
+				char b = 0;
+
+				// In the field-area
+				if ((y >= yoff && y < yoff + FIELD_HEIGHT) &&
+						(x >= xoff && x < xoff + FIELD_WIDTH)) {
+					int localx = x-xoff;
+					int localy = FIELD_HEIGHT - (y-yoff) - 1;
+					b = 2;
+					if (data.field[localy][localx])
+						r = 2;
+					if ((localy >= data.cy && localy < data.cy+4) &&
+							(localx >= data.cx && localx < data.cx+4) &&
+							(data.current_piece[localy-data.cy][localx-data.cx]))
+						g = 2;
+				}
+
+				// In the next-piece area
+				if ((y >= yoff + 2 && y < yoff + 6) &&
+						(x >= xoff + FIELD_WIDTH + 2) &&
+						(x < xoff + FIELD_WIDTH + 6)) {
+					b = 2;
+					int localx = x-xoff-2-FIELD_WIDTH;
+					int localy = !(y-yoff-3);
+					if (y >= yoff + 3 && y < yoff + 5 &&
+							pieces_source[(int)data.next_piece_id][localy][localx])
+						g = 2;
+				}
+
+				send_pixel(r, g, b);
+			}
+		}
+
 		finish_frame();
 		frames++;
 	}
